@@ -1,0 +1,28 @@
+# 아주 작은 로컬 웹 서버: 이 폴더의 파일을 http://localhost:8000 으로 보여줍니다.
+$root = $PSScriptRoot
+$listener = [System.Net.HttpListener]::new()
+$listener.Prefixes.Add('http://localhost:8000/')
+$listener.Start()
+Write-Host "Serving $root at http://localhost:8000/"
+
+$types = @{
+  '.html' = 'text/html; charset=utf-8'; '.css' = 'text/css'; '.js' = 'text/javascript'
+  '.png' = 'image/png'; '.jpg' = 'image/jpeg'; '.jpeg' = 'image/jpeg'
+  '.gif' = 'image/gif'; '.webp' = 'image/webp'; '.svg' = 'image/svg+xml'
+}
+
+while ($listener.IsListening) {
+  $ctx = $listener.GetContext()
+  $path = [Uri]::UnescapeDataString($ctx.Request.Url.AbsolutePath.TrimStart('/'))
+  if ($path -eq '') { $path = 'index.html' }
+  $file = [System.IO.Path]::GetFullPath((Join-Path $root $path))
+  if ($file.StartsWith($root) -and (Test-Path $file -PathType Leaf)) {
+    $bytes = [System.IO.File]::ReadAllBytes($file)
+    $ext = [System.IO.Path]::GetExtension($file).ToLower()
+    $ctx.Response.ContentType = if ($types[$ext]) { $types[$ext] } else { 'application/octet-stream' }
+    $ctx.Response.OutputStream.Write($bytes, 0, $bytes.Length)
+  } else {
+    $ctx.Response.StatusCode = 404
+  }
+  $ctx.Response.Close()
+}
