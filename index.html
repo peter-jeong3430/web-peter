@@ -489,6 +489,60 @@
       color: #4A5A78;
     }
 
+    /* 흰 카드 안 오른쪽 위의 작은 달력 + 시계 (사각형) */
+    .card { position: relative; }   /* 달력·시계 위치의 기준을 카드로 */
+    .datetime {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      display: flex;
+      align-items: stretch;
+      background: white;
+      border: 1.5px solid #1B2A4A;
+      box-shadow: 2px 2px 0 #1B2A4A;
+      text-align: center;
+      line-height: 1.2;
+    }
+    .cal {
+      display: flex;
+      flex-direction: column;
+      width: 42px;
+      border-right: 1.5px solid #1B2A4A;
+    }
+    .cal-month {
+      background: #C62828;
+      color: white;
+      font-size: 10px;
+      font-weight: bold;
+      padding: 2px 0;
+    }
+    .cal-day {
+      font-size: 18px;
+      font-weight: 800;
+      padding-top: 1px;
+    }
+    .cal-week {
+      font-size: 9px;
+      color: #4A5A78;
+      padding-bottom: 2px;
+    }
+    .clock {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 3px 8px;
+    }
+    .clock-time {
+      font-size: 14px;
+      font-weight: 800;
+      color: #1B5E20;
+      font-variant-numeric: tabular-nums; /* 숫자 폭을 같게 해서 글자가 흔들리지 않게 */
+    }
+    .clock-ampm, .clock-year {
+      font-size: 9px;
+      color: #4A5A78;
+    }
+
     /* "동작 줄이기"를 켠 사람에게는 움직이지 않기 */
     @media (prefers-reduced-motion: reduce) {
       .hand { animation: none; }
@@ -502,6 +556,8 @@
       .card { padding: 24px 16px; }
       h1 { font-size: 30px; }
       .intro { font-size: 22px; }
+      /* 좁은 화면에서는 제목과 겹치지 않게 카드 맨 위 가운데로 */
+      .datetime { position: static; width: fit-content; margin: 0 auto 12px; }
     }
   </style>
 </head>
@@ -509,6 +565,19 @@
   <!-- 2. 첫 번째 카드: 프로필 -->
   <main>
     <section class="card">
+      <!-- 카드 안 오른쪽 위 달력 + 시계 -->
+      <div class="datetime" aria-label="오늘 날짜와 현재 시각">
+        <div class="cal">
+          <span class="cal-month" id="cal-month">12월</span>
+          <span class="cal-day" id="cal-day">6</span>
+          <span class="cal-week" id="cal-week">일요일</span>
+        </div>
+        <div class="clock">
+          <span class="clock-ampm" id="clock-ampm">오후</span>
+          <time class="clock-time" id="clock-time">00:00:00</time>
+          <span class="clock-year" id="clock-year">2026년</span>
+        </div>
+      </div>
       <h1>안녕하세요!</h1>
       <p class="intro">피터 - 정(peter-jeong)입니다</p>
       <p class="tagline">저는 호모 애매우스입니다. 뭐든지 애매해요</p>
@@ -724,6 +793,23 @@
     dialog.addEventListener('close', () => {
       video.pause();
     });
+
+    // 달력 + 시계: 1초마다 지금 시각으로 바꿔 쓰기
+    const weekNames = ['일', '월', '화', '수', '목', '금', '토'];
+    const two = (n) => String(n).padStart(2, '0');
+    function updateClock() {
+      const now = new Date();
+      const hour = now.getHours();
+      document.getElementById('cal-month').textContent = (now.getMonth() + 1) + '월';
+      document.getElementById('cal-day').textContent = now.getDate();
+      document.getElementById('cal-week').textContent = weekNames[now.getDay()] + '요일';
+      document.getElementById('clock-ampm').textContent = hour < 12 ? '오전' : '오후';
+      document.getElementById('clock-time').textContent =
+        two(hour % 12 || 12) + ':' + two(now.getMinutes()) + ':' + two(now.getSeconds());
+      document.getElementById('clock-year').textContent = now.getFullYear() + '년';
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
   </script>
 </body>
 </html>
