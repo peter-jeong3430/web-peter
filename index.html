@@ -543,12 +543,93 @@
       color: #4A5A78;
     }
 
+    /* ===== 사이드바 (왼쪽 메뉴) ===== */
+    html { scroll-behavior: smooth; }      /* 메뉴를 누르면 부드럽게 이동 */
+    .card, footer { scroll-margin-top: 24px; }
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 200px;
+      padding: 24px 14px;
+      box-sizing: border-box;
+      background: #1B2A4A;                 /* 진한 남색 */
+      text-align: left;
+      z-index: 10;
+    }
+    .sidebar-logo {
+      display: block;
+      margin: 0 8px 24px;
+      color: white;
+      font-size: 20px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .sidebar-logo small {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: #8BD17C;                      /* 초록 강조 */
+    }
+    .sidebar ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .sidebar li + li { margin-top: 6px; }
+    .sidebar ul a {
+      display: block;
+      padding: 10px 12px;
+      border-radius: 10px;
+      color: #D6E2F5;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .sidebar ul a:hover { background: rgba(255, 255, 255, 0.1); color: white; }
+    .sidebar ul a[aria-current="true"] {  /* 지금 보고 있는 곳 */
+      background: #2E7D32;
+      color: white;
+    }
+    /* 넓은 화면: 사이드바 폭만큼 본문을 오른쪽으로 */
+    @media (min-width: 900px) {
+      body { padding-left: 216px; }
+    }
+    /* 좁은 화면: 사이드바를 화면 위 가로 메뉴로 */
+    @media (max-width: 899px) {
+      .card, footer { scroll-margin-top: 72px; }
+      .sidebar {
+        position: sticky;
+        bottom: auto;
+        width: auto;
+        margin: -24px -16px 16px;
+        padding: 8px 12px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        overflow-x: auto;
+      }
+      .sidebar-logo { margin: 0 8px 0 4px; font-size: 16px; white-space: nowrap; }
+      .sidebar-logo small { display: none; }
+      .sidebar ul { display: flex; gap: 4px; }
+      .sidebar li + li { margin-top: 0; }
+      .sidebar ul a { padding: 6px 10px; white-space: nowrap; font-size: 14px; }
+    }
+    /* 휴대폰: 메뉴 세 개가 다 보이도록 로고는 숨기고 가운데 정렬 */
+    @media (max-width: 480px) {
+      .sidebar { justify-content: center; }
+      .sidebar-logo { display: none; }
+    }
+
     /* "동작 줄이기"를 켠 사람에게는 움직이지 않기 */
     @media (prefers-reduced-motion: reduce) {
       .hand { animation: none; }
       .sns-btn, .likes li { transition: none; }
       .holo-card { transition: none; }
       .holo-shine.is-on { animation: none; }
+      html { scroll-behavior: auto; }
+      .sidebar ul a { transition: none; }
     }
 
     /* 휴대폰처럼 좁은 화면 */
@@ -562,9 +643,18 @@
   </style>
 </head>
 <body>
+  <!-- 0. 사이드바: 누르면 해당 칸으로 이동 -->
+  <nav class="sidebar" aria-label="사이트 메뉴">
+    <a class="sidebar-logo" href="#profile">Peter-Jeong<small>호모 애매우스의 홈</small></a>
+    <ul>
+      <li><a href="#profile" aria-current="true">👤 프로필</a></li>
+      <li><a href="#likes">💚 좋아하는 것</a></li>
+      <li><a href="#contact">✉️ 연락처</a></li>
+    </ul>
+  </nav>
   <!-- 2. 첫 번째 카드: 프로필 -->
   <main>
-    <section class="card">
+    <section class="card" id="profile">
       <!-- 카드 안 오른쪽 위 달력 + 시계 -->
       <div class="datetime" aria-label="오늘 날짜와 현재 시각">
         <div class="cal">
@@ -649,7 +739,7 @@
     </section>
 
     <!-- 4. 두 번째 카드: 좋아하는 것 (예시예요. 내가 좋아하는 것으로 바꾸세요) -->
-    <section class="card">
+    <section class="card" id="likes">
       <h2>제가 좋아하는 것</h2>
       <ul class="likes">
         <li>
@@ -685,7 +775,7 @@
   </dialog>
 
   <!-- 3. 꼬리말 -->
-  <footer>
+  <footer id="contact">
     <p>📮 <a href="mailto:jmk343011@gmail.com">jmk343011@gmail.com</a></p>
     <p>ⓒ 2026 피터정. All rights reserved.</p>
   </footer>
@@ -810,6 +900,27 @@
     }
     updateClock();
     setInterval(updateClock, 1000);
+
+    // 사이드바: 지금 화면에 보이는 칸의 메뉴를 초록색으로 표시
+    const menuLinks = document.querySelectorAll('.sidebar ul a');
+    let clickedAt = 0;   // 메뉴를 누른 뒤 1초 동안은 누른 메뉴를 그대로 표시
+    const markMenu = (id, fromClick) => {
+      if (!fromClick && Date.now() - clickedAt < 1000) return;
+      menuLinks.forEach((a) =>
+        a.setAttribute('aria-current', a.getAttribute('href') === '#' + id ? 'true' : 'false'));
+    };
+    menuLinks.forEach((a) => a.addEventListener('click', () => {
+      clickedAt = Date.now();
+      markMenu(a.getAttribute('href').slice(1), true);
+    }));
+    const watcher = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => { if (entry.isIntersecting) markMenu(entry.target.id); });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    ['profile', 'likes', 'contact'].forEach((id) => watcher.observe(document.getElementById(id)));
+    // 맨 아래까지 내리면 연락처 표시 (꼬리말이 짧아서 가운데에 안 올 수 있어요)
+    addEventListener('scroll', () => {
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) markMenu('contact');
+    }, { passive: true });
   </script>
 </body>
 </html>
