@@ -4,97 +4,228 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>My First Peter</title>
-  <!-- 구글 무료 필기체 (Pacifico) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap">
-  <!-- 아이콘 모음 (Font Awesome) -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- 1. 본문 글씨체: Pretendard (무료 한글 글씨체) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <style>
-    /* 눈누 무료 필기체: 부산 단디 손글씨 */
-    @font-face {
-      font-family: 'BusanDandiHandwriting';
-      src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2610132210@font-342/font-342/부산단디손글씨.woff2') format('woff2');
-      font-weight: 400;
-      font-display: swap;
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      background-color: lightblue;   /* 배경: 연한 하늘색 */
+      color: #1B2A4A;                /* 글자: 진한 남색 */
+      text-align: center;
+      /* 1. Pretendard가 없으면 컴퓨터에 있는 글씨체로 대신 보여줘요 */
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
     }
 
-    .email {
-      display: inline-block;
-      font-family: 'Pacifico', cursive;
-      font-size: 20px;
-      color: red;
-      text-decoration: none;
-      padding: 2px 12px;
+    /* 강조색: 초록 (링크) */
+    a {
+      color: #1B5E20;
+      font-weight: bold;
+    }
+
+    /* ===== 2. 흰 카드 ===== */
+    .card {
+      max-width: 600px;          /* 너무 넓어지지 않게 */
+      margin: 0 auto 24px;       /* 가운데 + 아래쪽 간격 */
+      padding: 32px 24px;
       background: white;
-      border-radius: 999px;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
-      transition: transform 0.2s, box-shadow 0.2s;
+      border-radius: 20px;       /* 둥근 모서리 */
+      box-shadow: 0 8px 24px rgba(27, 42, 74, 0.12);   /* 은은한 그림자 */
     }
 
-    .email:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+    h1 {
+      margin: 0 0 8px;
+      font-size: 36px;
     }
 
-    /* 안녕~ 하고 손 흔드는 듯한 흔들림 */
-    .wave {
-      transform-origin: bottom center;
-      animation: wave 4s ease-in-out infinite;
+    h2 {
+      margin: 0 0 20px;
+      font-size: 24px;
+      color: #1B5E20;            /* 구역 제목은 초록 강조색 */
+    }
+
+    /* "피터 - 정입니다" 소개 문구 */
+    .intro {
+      color: #0D47A1;      /* 푸른색 */
+      font-size: 28px;     /* 크게 */
+      font-weight: bold;
+      margin: 0 0 20px;
+    }
+
+    /* "호모 애매우스" 한 줄 소개 */
+    .tagline {
+      margin: -12px 0 20px;   /* 위 문구에 조금 붙이기 */
+      color: #C62828;         /* 붉은색 */
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    /* 사진과 손 이모지를 겹쳐 놓는 상자 */
+    .profile {
+      position: relative;      /* 안에 있는 이모지 위치의 기준점 */
+      display: inline-block;
+    }
+
+    .profile img {
+      display: block;
+    }
+
+    /* 👋 안녕~ 하고 손 흔들기 (사진 속 들어 올린 오른손 위) */
+    .hand {
+      position: absolute;
+      left: 10%;               /* 사진 왼쪽에서 10% */
+      top: 3%;                 /* 사진 위에서 3% */
+      translate: -50% -50%;    /* 이모지 가운데를 그 지점에 맞추기 */
+      font-size: 48px;
+      line-height: 1;
+      transform-origin: 70% 80%;   /* 손목 쪽을 축으로 */
+      animation: wave 2.5s ease-in-out infinite;
     }
 
     @keyframes wave {
       0%   { transform: rotate(0deg); }
-      10%  { transform: rotate(-10deg); }
-      20%  { transform: rotate(10deg); }
-      30%  { transform: rotate(-10deg); }
-      40%  { transform: rotate(10deg); }
-      50%  { transform: rotate(0deg); }
-      100% { transform: rotate(0deg); }
+      10%  { transform: rotate(14deg); }
+      20%  { transform: rotate(-8deg); }
+      30%  { transform: rotate(14deg); }
+      40%  { transform: rotate(-4deg); }
+      50%  { transform: rotate(10deg); }
+      60%  { transform: rotate(0deg); }
+      100% { transform: rotate(0deg); }   /* 잠깐 쉬기 */
     }
 
-    /* SNS 동그란 아이콘 버튼 (공통) */
-    .icon-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 40px;
-      height: 40px;
-      margin: 8px 4px 0;
-      border-radius: 50%;
-      color: white;
-      font-size: 20px;
-      text-decoration: none;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    /* SNS 로고 버튼 (각 회사의 로고 모양을 SVG로 그대로 넣었어요) */
+    .sns-btn {
+      display: inline-block;
+      margin: 4px 8px;
+      line-height: 0;
+      border-radius: 12px;
+      transition: transform 0.2s, filter 0.2s;
+    }
+
+    .sns-btn svg {
+      width: 48px;
+      height: 48px;
+    }
+
+    .sns-btn:hover,
+    .sns-btn:focus-visible {
+      transform: translateY(-3px);                        /* 살짝 떠오름 */
+      filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.2));  /* 그림자 */
+    }
+
+    .sns-btn:focus-visible {
+      outline: 3px solid #0D47A1;
+      outline-offset: 3px;
+    }
+
+    /* ===== 4. 좋아하는 것 ===== */
+    .likes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));   /* 화면이 좁으면 자동으로 줄바꿈 */
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .likes li {
+      padding: 20px 12px;
+      border-radius: 16px;
+      background: #EAF6FB;       /* 아주 연한 하늘색 */
       transition: transform 0.2s;
     }
 
-    /* 아이콘 + 글씨를 위아래로 묶는 링크 */
-    .sns {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      margin: 8px 6px 0;
-      color: #333;
-      font-size: 12px;
-      text-decoration: none;
-    }
-
-    .sns .icon-btn {
-      margin: 0 0 4px;
-    }
-
-    .sns:hover .icon-btn {
+    .likes li:hover {
       transform: translateY(-3px);
     }
 
-    .youtube-btn { background: #FF0000; }
-    .insta-btn   { background: linear-gradient(45deg, #FEDA75, #FA7E1E, #D62976, #962FBF, #4F5BD5); }
-    .facebook-btn { background: #1877F2; }
+    .likes .emoji {
+      display: block;
+      font-size: 36px;
+      line-height: 1.2;
+    }
 
-    body {
-      background-color: yellow;
-      text-align: center;
+    .likes strong {
+      display: block;
+      margin-top: 6px;
+      font-size: 17px;
+    }
+
+    .likes small {
+      color: #4A5A78;
+      font-size: 14px;
+    }
+
+    /* '여행' 칸 전체를 누를 수 있는 버튼으로 */
+    .like-btn {
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .like-btn small {
+      color: #1B5E20;            /* 강조색 초록 */
+      font-weight: bold;
+    }
+
+    .like-btn:focus-visible {
+      outline: 3px solid #0D47A1;
+      outline-offset: 8px;
+      border-radius: 12px;
+    }
+
+    /* 영상 창 */
+    .video-dialog {
+      padding: 0;
+      border: 0;
+      border-radius: 16px;
+      background: black;
+      overflow: visible;
+    }
+
+    .video-dialog::backdrop {
+      background: rgba(10, 20, 40, 0.75);   /* 뒤쪽을 어둡게 */
+    }
+
+    .video-dialog video {
+      display: block;
+      max-width: min(900px, 90vw);   /* 가로 영상은 최대 900px */
+      max-height: 85vh;              /* 세로 영상은 화면 높이에 맞춤 */
+      border-radius: 16px;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: -14px;
+      right: -14px;
+      width: 36px;
+      height: 36px;
+      border: 0;
+      border-radius: 50%;
+      background: white;
+      color: #1B2A4A;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    /* ===== 3. 꼬리말 ===== */
+    footer {
+      max-width: 600px;
+      margin: 8px auto 0;
+      font-size: 14px;
+      color: #33476B;
+    }
+
+    footer p {
+      margin: 4px 0;
     }
 
     /* ===== 홀로그램 틸트 카드 ===== */
@@ -104,22 +235,22 @@
       --hyp: 0;       /* 얼마나 많이 기울었는지 (0 ~ 1) */
       --flip: 0deg;   /* 뒤집힌 각도 */
       --lift: 0;      /* 뒤집힐 때 떠오르는 정도 */
-      --h1: 0; --h2: 55; --h3: 180; --h4: 285;   /* 무지개 색상(색상환 각도) */
+      --h1: 200; --h2: 140; --h3: 45; --h4: 260;   /* 무지개 색(하늘·초록·노랑·보라) */
       position: relative;
-      width: 220px;
-      height: 307px;
-      margin: 8px auto 4px;
+      width: 240px;
+      height: 335px;
+      margin: 0 auto 8px;
       perspective: 900px;
-      touch-action: none;   /* 카드 위에서 손가락으로 움직여도 화면이 밀리지 않게 */
+      touch-action: none;   /* 카드 위에서 손가락을 움직여도 화면이 밀리지 않게 */
     }
 
     .holo-shadow {
       position: absolute;
-      left: 10%; right: 10%; bottom: -7%;
-      height: 12%;
+      left: 12%; right: 12%; bottom: -6%;
+      height: 10%;
       border-radius: 50%;
-      background: hsl(var(--h2) 85% 45% / .45);
-      filter: blur(16px);
+      background: hsl(var(--h1) 70% 40% / .35);
+      filter: blur(14px);
       translate: calc(var(--tx) * -18px) 0;
       scale: calc(1 - var(--lift) * .3);
     }
@@ -130,7 +261,7 @@
       padding: 0;
       border: 0;
       background: none;
-      color: #eef0ff;
+      color: #EEF4FF;
       font: inherit;
       font-size: 13px;
       cursor: pointer;
@@ -146,7 +277,7 @@
     .holo-card:active { --press: .96; }
     .holo-card:focus-visible { outline: none; }
     .holo-card:focus-visible .holo-face {
-      box-shadow: 0 0 0 3px #fff, 0 0 0 7px #e63946;
+      box-shadow: 0 0 0 3px #fff, 0 0 0 7px #0D47A1;
     }
 
     .holo-face {
@@ -156,15 +287,15 @@
       flex-direction: column;
       gap: 8px;
       padding: 11px;
-      border-radius: 14px;
+      border-radius: 16px;
       overflow: hidden;
       -webkit-backface-visibility: hidden;
       backface-visibility: hidden;
-      background: linear-gradient(160deg, #1d2350, #0c0f25 52%, #16133a);
+      background: linear-gradient(160deg, #24406E, #1B2A4A 55%, #16324A);   /* 사이트 남색 */
       box-shadow:
-        inset 0 0 0 1px #ffffff2b,
-        0 10px 28px #0006,
-        0 0 calc(var(--hyp) * 30px) hsl(var(--h2) 90% 55% / .5);
+        inset 0 0 0 1px #ffffff30,
+        0 10px 28px rgba(27, 42, 74, .35),
+        0 0 calc(var(--hyp) * 30px) hsl(var(--h1) 90% 60% / .55);
     }
     /* 기울기에 따라 색이 도는 테두리 */
     .holo-face::after {
@@ -174,7 +305,7 @@
       border-radius: inherit;
       padding: 1px;
       background: linear-gradient(calc(135deg + var(--tx) * 60deg),
-        hsl(var(--h1) 95% 70%), transparent 35%, transparent 65%, hsl(var(--h3) 95% 70%));
+        hsl(var(--h1) 95% 72%), transparent 35%, transparent 65%, hsl(var(--h2) 80% 60%));
       -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
       -webkit-mask-composite: xor;
       mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
@@ -187,11 +318,11 @@
       justify-content: space-between;
       align-items: center;
       font-size: 10px;
-      letter-spacing: .16em;
+      letter-spacing: .14em;
     }
     .holo-head b {
       font-weight: 800;
-      background: linear-gradient(90deg, #fff, hsl(var(--h3) 90% 78%));
+      background: linear-gradient(90deg, #fff, hsl(var(--h1) 90% 78%));
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
@@ -201,32 +332,43 @@
       font-weight: 700;
       padding: 3px 8px;
       border-radius: 99px;
-      border: 1px solid #ffd66e;
-      color: #ffd66e;
+      border: 1px solid #8BD17C;   /* 초록 강조색 */
+      color: #8BD17C;
     }
 
     .holo-art {
       position: relative;
+      z-index: 2;                /* 무지개 포일·빛 반사보다 위에 놓아서 사진이 흐려지지 않게 */
       flex: 1;
       min-height: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      border-radius: 10px;
+      border-radius: 12px;
       overflow: hidden;
-      background: radial-gradient(circle at 50% 40%, #fff6b0, #ffd84a 70%);
-      box-shadow: inset 0 0 0 1px #ffffff40;
+      background: radial-gradient(circle at 50% 35%, #FFFFFF, #D6EEF8 75%);   /* 하늘색 */
+      box-shadow: inset 0 0 0 1px #ffffff50;
     }
-    .holo-art img {
-      height: 92%;
+    /* 카드 안에서는 사진과 손 이모지를 작게 */
+    .holo-art .profile {
+      height: 94%;
+      /* 살짝 반대로 움직여 입체감 (1px 단위로 맞춰서 사진이 번지지 않게) */
+      translate: round(calc(var(--tx) * -6px), 1px) round(calc(var(--ty) * -6px), 1px);
+    }
+    .holo-art .profile img {
+      height: 100%;
       width: auto;
-      translate: calc(var(--tx) * -6px) calc(var(--ty) * -6px);   /* 살짝 반대로 움직여 입체감 */
       user-select: none;
+      filter: contrast(1.08) saturate(1.12);   /* 색과 선을 조금 더 또렷하게 */
+      image-rendering: -webkit-optimize-contrast;
+    }
+    .holo-art .hand {
+      font-size: 28px;
     }
 
     .holo-name {
       position: relative;
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 800;
       text-align: left;
     }
@@ -235,7 +377,7 @@
       font-size: 9px;
       font-weight: 500;
       letter-spacing: .16em;
-      color: #a8b0e0;
+      color: #A9C4E8;
     }
 
     .holo-back {
@@ -244,8 +386,8 @@
       justify-content: center;
       gap: 18px;
       background:
-        repeating-conic-gradient(from 0deg at 50% 50%, #ffffff07 0 6deg, transparent 6deg 12deg),
-        radial-gradient(circle at 50% 45%, hsl(var(--h4) 60% 30%), #0c0f25 65%);
+        repeating-conic-gradient(from 0deg at 50% 50%, #ffffff08 0 6deg, transparent 6deg 12deg),
+        radial-gradient(circle at 50% 45%, #2F6D8F, #1B2A4A 65%);
     }
     .holo-emblem {
       display: grid;
@@ -253,28 +395,38 @@
       width: 55%;
       aspect-ratio: 1;
       border-radius: 50%;
-      border: 1px solid #ffffff3d;
+      border: 1px solid #ffffff40;
       background: conic-gradient(from calc(var(--tx) * 90deg),
-        hsl(var(--h1) 90% 60% / .35), hsl(var(--h2) 90% 60% / .35),
-        hsl(var(--h3) 90% 60% / .35), hsl(var(--h4) 90% 60% / .35), hsl(var(--h1) 90% 60% / .35));
-      box-shadow: 0 0 36px hsl(var(--h2) 90% 60% / .35), inset 0 0 24px #0008;
-      font-size: 17px;
-      font-weight: 900;
-      line-height: 1.1;
-      letter-spacing: .06em;
+        hsl(var(--h1) 90% 60% / .4), hsl(var(--h2) 80% 55% / .4),
+        hsl(var(--h3) 95% 60% / .4), hsl(var(--h4) 80% 60% / .4), hsl(var(--h1) 90% 60% / .4));
+      box-shadow: 0 0 36px hsl(var(--h1) 90% 60% / .35), inset 0 0 24px #0008;
+      overflow: hidden;
+      position: relative;
+      z-index: 2;          /* 포일·빛 반사보다 위에 놓아서 사진이 또렷하게 */
+    }
+    /* 원 안의 사진: 흰 원 위에 사진 전체가 보이게 */
+    .holo-emblem img {
+      width: 84%;
+      height: 84%;
+      padding: 6%;
+      box-sizing: border-box;
+      border-radius: 50%;
+      background: #FFFFFF;
+      object-fit: contain;
+      user-select: none;
     }
     .holo-back-copy {
       display: grid;
       gap: 6px;
       font-size: 14px;
       font-weight: 600;
-      color: #d9ddff;
+      color: #DDE8FF;
     }
     .holo-back-copy small {
       font-size: 9px;
       font-weight: 500;
       letter-spacing: .3em;
-      color: #8b93c6;
+      color: #9DB3D6;
     }
 
     /* 무지개 포일 */
@@ -292,13 +444,13 @@
       background-position: center, calc(50% + var(--tx) * 40%) calc(50% + var(--ty) * 40%);
       background-blend-mode: screen;
       mix-blend-mode: color-dodge;
-      opacity: calc(.16 + var(--hyp) * .42);
+      opacity: calc(.14 + var(--hyp) * .4);
       filter: brightness(.62) contrast(1.5) saturate(1.4);
     }
-    /* 앞면은 캐릭터 얼굴 쪽 포일을 약하게 */
+    /* 앞면은 사진 쪽 포일을 약하게 */
     .holo-front .holo-foil {
-      -webkit-mask-image: radial-gradient(ellipse 42% 30% at 50% 40%, #0005, #000 100%);
-      mask-image: radial-gradient(ellipse 42% 30% at 50% 40%, #0005, #000 100%);
+      -webkit-mask-image: radial-gradient(ellipse 40% 34% at 50% 44%, #0004, #000 100%);
+      mask-image: radial-gradient(ellipse 40% 34% at 50% 44%, #0004, #000 100%);
     }
 
     /* 빛 반사 */
@@ -331,92 +483,146 @@
       100% { translate: 70% 0;  opacity: 1; }
     }
 
-    /* 날짜와 시간 */
-    .clock {
-      display: inline-block;
-      margin: 0 0 12px;
-      padding: 6px 18px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #D62828, #E85D04);   /* 빨강 → 주황 */
-      color: white;
-      font-size: 20px;
-      font-weight: bold;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-      font-variant-numeric: tabular-nums;   /* 숫자 폭을 같게 해서 초가 바뀔 때 글자가 흔들리지 않게 */
-    }
-
     .holo-hint {
-      margin: 14px 0 4px;
-      font-size: 12px;
-      color: #6b5a00;
+      margin: 14px 0 8px;
+      font-size: 13px;
+      color: #4A5A78;
     }
 
-    /* "동작 줄이기"를 켠 사람에게는 움직임을 멈춤 */
+    /* "동작 줄이기"를 켠 사람에게는 움직이지 않기 */
     @media (prefers-reduced-motion: reduce) {
-      .wave { animation: none; }
-      .holo-shine.is-on { animation: none; }
+      .hand { animation: none; }
+      .sns-btn, .likes li { transition: none; }
       .holo-card { transition: none; }
+      .holo-shine.is-on { animation: none; }
+    }
+
+    /* 휴대폰처럼 좁은 화면 */
+    @media (max-width: 480px) {
+      .card { padding: 24px 16px; }
+      h1 { font-size: 30px; }
+      .intro { font-size: 22px; }
     }
   </style>
 </head>
 <body>
-  <h1>안녕하세요!</h1>
-  <p>제 첫 번째 웹사이트입니다.</p>
-  <!-- 날짜와 시간: 아래 script가 1초마다 바꿔 줘요 -->
-  <time class="clock" id="clock"></time>
-  <!-- 홀로그램 프로필 카드: 마우스(손가락)를 따라 기울고, 누르면 뒤집혀요 -->
-  <div class="holo-scene" id="holo">
-    <div class="holo-shadow"></div>
-    <button class="holo-card" type="button" aria-pressed="false" aria-label="프로필 카드, 눌러서 뒤집기">
-      <span class="holo-face holo-front">
-        <span class="holo-head"><b>MY FIRST PETER</b><em>No.0001</em></span>
-        <span class="holo-art"><img class="wave" src="images/hero.webp" alt="캐릭터 그림" draggable="false"></span>
-        <span class="holo-name"><small>PROFILE CARD</small>피터정</span>
-        <span class="holo-foil"></span>
-        <span class="holo-glare"></span>
-        <span class="holo-shine"></span>
-      </span>
-      <span class="holo-face holo-back" aria-hidden="true">
-        <span class="holo-emblem">MY<br>FIRST<br>PETER</span>
-        <span class="holo-back-copy">안녕하세요!<small>SEASON 2026</small></span>
-        <span class="holo-foil"></span>
-        <span class="holo-glare"></span>
-      </span>
-    </button>
-  </div>
-  <p class="holo-hint">카드 위에서 움직이고 · 눌러서 뒤집기</p>
-  <p><a class="email" href="mailto:jmk3430@naver.com">jmk3430@naver.com</a></p>
-  <!-- 아래 href의 주소를 내 유튜브 채널 주소로 바꾸세요 -->
-  <a class="sns" href="https://www.youtube.com" target="_blank">
-    <span class="icon-btn youtube-btn"><i class="fa-brands fa-youtube"></i></span>
-    유튜브
-  </a>
-  <!-- 아래 href의 주소를 내 인스타그램 주소로 바꾸세요 -->
-  <a class="sns" href="https://www.instagram.com" target="_blank">
-    <span class="icon-btn insta-btn"><i class="fa-brands fa-instagram"></i></span>
-    인스타
-  </a>
-  <!-- 아래 href의 주소를 내 페이스북 주소로 바꾸세요 -->
-  <a class="sns" href="https://www.facebook.com" target="_blank">
-    <span class="icon-btn facebook-btn"><i class="fa-brands fa-facebook-f"></i></span>
-    페이스북
-  </a>
+  <!-- 2. 첫 번째 카드: 프로필 -->
+  <main>
+    <section class="card">
+      <h1>안녕하세요!</h1>
+      <p class="intro">피터 - 정(peter-jeong)입니다</p>
+      <p class="tagline">저는 호모 애매우스입니다. 뭐든지 애매해요</p>
+      <!-- 홀로그램 프로필 카드: 마우스(손가락)를 따라 기울고, 누르면 뒤집혀요 -->
+      <div class="holo-scene" id="holo">
+        <div class="holo-shadow"></div>
+        <button class="holo-card" type="button" aria-pressed="false" aria-label="프로필 카드, 눌러서 뒤집기">
+          <span class="holo-face holo-front">
+            <span class="holo-head"><b>PETER-JEONG</b><em>No.0001</em></span>
+            <span class="holo-art">
+              <span class="profile">
+                <img src="images/profile.jpg" alt="프로필 사진" draggable="false">
+                <span class="hand" role="img" aria-label="손 흔들며 인사">👋</span>
+              </span>
+            </span>
+            <span class="holo-name"><small>PROFILE CARD</small>피터정</span>
+            <span class="holo-foil"></span>
+            <span class="holo-glare"></span>
+            <span class="holo-shine"></span>
+          </span>
+          <span class="holo-face holo-back" aria-hidden="true">
+            <span class="holo-emblem"><img src="images/hero.webp" alt="" draggable="false"></span>
+            <span class="holo-back-copy">MY FIRST PETER<small>SEASON 2026</small></span>
+            <span class="holo-foil"></span>
+            <span class="holo-glare"></span>
+          </span>
+        </button>
+      </div>
+      <p class="holo-hint">카드 위에서 움직이고 · 눌러서 뒤집기</p>
+      <p><a href="mailto:jmk343011@gmail.com">jmk343011@gmail.com</a></p>
+
+      <!-- SNS 버튼: href의 주소를 내 계정 주소로 바꾸세요 -->
+      <div>
+        <!-- 유튜브: 빨간 둥근 사각형 + 흰 재생 버튼 -->
+        <a class="sns-btn" href="https://www.youtube.com" target="_blank" aria-label="유튜브" title="유튜브">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="0.5" y="4" width="23" height="16" rx="4.5" fill="#FF0000"/>
+            <polygon points="9.6,8.4 16,12 9.6,15.6" fill="#FFFFFF"/>
+          </svg>
+        </a>
+
+        <!-- 인스타그램: 그라데이션 사각형 + 흰 카메라 -->
+        <a class="sns-btn" href="https://www.instagram.com" target="_blank" aria-label="인스타그램" title="인스타그램">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <defs>
+              <radialGradient id="ig-grad" cx="30%" cy="107%" r="150%">
+                <stop offset="0%"  stop-color="#FDF497"/>
+                <stop offset="5%"  stop-color="#FDF497"/>
+                <stop offset="45%" stop-color="#FD5949"/>
+                <stop offset="60%" stop-color="#D6249F"/>
+                <stop offset="90%" stop-color="#285AEB"/>
+              </radialGradient>
+            </defs>
+            <rect width="24" height="24" rx="6" fill="url(#ig-grad)"/>
+            <rect x="5" y="5" width="14" height="14" rx="4.2" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+            <circle cx="12" cy="12" r="3.4" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+            <circle cx="16.3" cy="7.7" r="1" fill="#FFFFFF"/>
+          </svg>
+        </a>
+
+        <!-- 페이스북: 파란 원 + 흰 f -->
+        <a class="sns-btn" href="https://www.facebook.com" target="_blank" aria-label="페이스북" title="페이스북">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="12" fill="#1877F2"/>
+            <path fill="#FFFFFF" d="M13.5 23v-8.5h2.9l.45-3.4H13.5V8.95c0-.98.27-1.65 1.68-1.65h1.8V4.27c-.31-.04-1.38-.13-2.62-.13-2.6 0-4.37 1.58-4.37 4.49v2.5H7.05v3.4H10V23z"/>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- 4. 두 번째 카드: 좋아하는 것 (예시예요. 내가 좋아하는 것으로 바꾸세요) -->
+    <section class="card">
+      <h2>제가 좋아하는 것</h2>
+      <ul class="likes">
+        <li>
+          <button class="like-btn" type="button" data-video="videos/family.mp4" data-title="행복한 우리 가족 영상">
+            <span class="emoji" aria-hidden="true">👨‍👩‍👧‍👦</span>
+            <strong>가족</strong>
+            <small>▶ 행복한 우리 가족</small>
+          </button>
+        </li>
+        <li>
+          <!-- 누르면 아래 영상 창(dialog)이 열리고 data-video의 영상이 재생돼요 -->
+          <button class="like-btn" type="button" data-video="videos/world-travel.mp4" data-title="세계여행 영상">
+            <span class="emoji" aria-hidden="true">✈️</span>
+            <strong>여행</strong>
+            <small>▶ 나의 세계여행</small>
+          </button>
+        </li>
+        <li>
+          <button class="like-btn" type="button" data-video="videos/army-story.mp4" data-title="군대 이야기 영상">
+            <span class="emoji" aria-hidden="true">🪖</span>
+            <strong>군대</strong>
+            <small>▶ 군대 이야기</small>
+          </button>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- 영상 창: 평소에는 숨어 있다가 '여행'이나 '애니메이션'을 누르면 열려요 -->
+  <dialog class="video-dialog" id="video-dialog" aria-label="영상">
+    <button class="close-btn" type="button" id="close-video" aria-label="영상 닫기">✕</button>
+    <video id="dialog-video" controls playsinline preload="metadata"></video>
+  </dialog>
+
+  <!-- 3. 꼬리말 -->
+  <footer>
+    <p>📮 <a href="mailto:jmk343011@gmail.com">jmk343011@gmail.com</a></p>
+    <p>ⓒ 2026 피터정. All rights reserved.</p>
+  </footer>
 
   <script>
-    // 날짜와 시간 보여주기
-    const clock = document.getElementById('clock');
-    function showTime() {
-      const now = new Date();
-      clock.textContent = now.toLocaleString('ko-KR', {
-        year: 'numeric', month: 'long', day: 'numeric', weekday: 'short',
-        hour: '2-digit', minute: '2-digit', second: '2-digit'
-      });
-      clock.dateTime = now.toISOString();
-    }
-    showTime();                    // 페이지가 열리자마자 한 번
-    setInterval(showTime, 1000);   // 그 뒤로 1초(1000밀리초)마다
-
-    // 홀로그램 카드 움직임
+    // ===== 홀로그램 카드 움직임 =====
     (() => {
       const scene = document.getElementById('holo');
       const card = scene.querySelector('.holo-card');
@@ -491,6 +697,33 @@
         if (!flipped) setTimeout(playShine, 380);
       });
     })();
+
+    // 영상 창 열고 닫기 (영상 버튼이 몇 개든 창 하나로 같이 써요)
+    const dialog = document.getElementById('video-dialog');
+    const video = document.getElementById('dialog-video');
+
+    document.querySelectorAll('[data-video]').forEach((button) => {
+      button.addEventListener('click', () => {
+        video.src = button.dataset.video;                     // 누른 칸의 영상으로 바꾸기
+        dialog.setAttribute('aria-label', button.dataset.title);
+        dialog.showModal();                                   // 창 열기
+        video.play();                                         // 바로 재생
+      });
+    });
+
+    document.getElementById('close-video').addEventListener('click', () => {
+      dialog.close();       // 창 닫기
+    });
+
+    // 창 바깥(어두운 부분)을 눌러도 닫기
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+
+    // 창이 닫히면(✕, 바깥 클릭, Esc 키) 영상 멈추기
+    dialog.addEventListener('close', () => {
+      video.pause();
+    });
   </script>
 </body>
 </html>
